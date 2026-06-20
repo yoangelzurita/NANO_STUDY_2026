@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nano Study</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Logo para PWA (se usará logo.jpg si existe) -->
+    <link rel="apple-touch-icon" href="logo.jpg">
+    <meta name="theme-color" content="#1a4f1a">
+    <meta name="description" content="Aprende nanotecnología con módulos, exámenes y voz. Multilenguaje y modo oscuro.">
+</head>
+<body>
+    <div id="app">
+        <!-- HEADER con logo -->
+        <header class="header" id="header">
+            <div class="logo-area">
+                <!-- Logo de la app: si no existe logo.jpg, se muestra el icono de respaldo -->
+                <img src="logo.jpg" alt="Nano Study" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="logo-icon" style="display:none;"><i class="fas fa-atom"></i></div>
+                <div class="logo-text">Nano <span>Study</span></div>
+            </div>
+            <div class="header-controls">
+                <button class="btn-icon" id="themeToggle" aria-label="Cambiar tema"><i class="fas fa-moon"></i></button>
+                <button class="btn-icon" id="langToggle" aria-label="Cambiar idioma"><i class="fas fa-globe"></i> <span id="langLabel">ES</span></button>
+                <div class="header-tag">
+                    <i class="fas fa-graduation-cap"></i> <span data-i18n="header.tag">Curso completo</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- NAVEGACIÓN -->
+        <nav class="nav-tabs" id="navTabs">
+            <button class="nav-btn active" data-panel="panel-inicio"><i class="fas fa-home"></i> <span data-i18n="nav.inicio">Inicio</span></button>
+            <button class="nav-btn" data-panel="panel-modulos"><i class="fas fa-book"></i> <span data-i18n="nav.modulos">Módulos</span></button>
+            <button class="nav-btn" data-panel="panel-examen"><i class="fas fa-pencil-alt"></i> <span data-i18n="nav.examenes">Exámenes</span></button>
+            <button class="nav-btn" data-panel="panel-herramientas"><i class="fas fa-tools"></i> <span data-i18n="nav.herramientas">Herramientas</span></button>
+            <button class="nav-btn" data-panel="panel-guia"><i class="fas fa-list-ul"></i> <span data-i18n="nav.guia">Guía</span></button>
+            <button class="nav-btn" data-panel="panel-glosario"><i class="fas fa-book-open"></i> <span data-i18n="nav.glosario">Glosario</span></button>
+        </nav>
+
+        <!-- PANELS -->
+        <main>
+            <div id="panel-inicio" class="panel active"></div>
+            <div id="panel-modulos" class="panel"></div>
+            <div id="panel-examen" class="panel"></div>
+            <div id="panel-herramientas" class="panel"></div>
+            <div id="panel-guia" class="panel"></div>
+            <div id="panel-glosario" class="panel"></div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer style="margin-top:3rem;text-align:center;color:var(--text-secondary);font-size:0.9rem;border-top:1px solid var(--border-color);padding-top:2rem;">
+            <i class="fas fa-seedling" style="color:var(--accent);"></i> <span data-i18n="footer.text">Nano Study · Aprendizaje interactivo</span>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('SW registrado'))
+                .catch(err => console.warn('SW falló:', err));
+        }
+    </script>
+</body>
+</html>
